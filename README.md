@@ -21,8 +21,8 @@ Personal portfolio site. Plain HTML, CSS and a little JavaScript, served by GitH
 ## Files
 
 - `index.html`: all page content, including the project write-ups
-- `styles.css`: layout, colours, the scroll fade-ins and the one-project-at-a-time scrolling
-- `script.js`: scroll fade-ins and the contact form checks and sending (Formspree)
+- `styles.css`: layout, colours and the scroll fade-ins, with one project per screen
+- `script.js`: scroll fade-ins, settling on one project at a time, and the contact form checks and sending (Formspree)
 - `assets/`: profile photo, social preview image (`og-image.png`, 1200x630), app icons, project pictures (`assets/projects/`), tool icons (`assets/icons/`) and fonts (`assets/fonts/`, Syne and Outfit, SIL Open Font License)
 
 ## Adding a project
