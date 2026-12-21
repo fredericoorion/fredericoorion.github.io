@@ -495,3 +495,17 @@ h3 {
     justify-content: center;
   }
 }
+
+/* Spam trap field in the contact form: kept off screen so people never see it */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Make the hidden attribute win over display rules (the form hides after sending) */
+[hidden] {
+  display: none !important;
+}
