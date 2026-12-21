@@ -13,7 +13,7 @@
       name="description"
       content="Frederico Orion, IT graduate in Adelaide. Data analysis and backend development projects."
     />
-    <meta name="theme-color" content="#f7f5f0" />
+    <meta name="theme-color" content="#22222a" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -44,71 +44,59 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a href="#top" class="brand">Frederico Orion</a>
-        <nav aria-label="Main">
-          <ul class="nav-links">
-            <li><a href="#work">Projects</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
+    <nav id="nav" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="#home" class="nav-logo">Frederico Orion</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <ul class="nav-links" role="list">
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#tools" class="nav-link">Skills</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
       </div>
-    </header>
+    </nav>
 
     <main id="main">
-      <!-- INTRO -->
-      <section id="top" class="intro wrap">
-        <div class="intro-text">
-          <p class="eyebrow">Adelaide, South Australia</p>
-          <h1>Hi, I'm Frederico, an IT graduate focused on data analysis and backend development.</h1>
-          <p class="lede">
+      <section id="home" class="hero section-animate">
+        <div class="hero-bg-grid" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-photo-wrapper">
+            <img src="assets/profile.webp" alt="Frederico Orion" class="hero-photo" width="160" height="160" />
+          </div>
+          <p class="hero-eyebrow">Adelaide, South Australia</p>
+          <h1 class="hero-name">Hi, I'm Frederico, an IT graduate focused on <span class="accent">data analysis</span> and <span class="accent">backend development</span>.</h1>
+          <p class="hero-tagline">
             I've always been the techy one, and I've spent years in hospitality
             looking after people. I analyse data with Power BI and Python, and
             build backend services with FastAPI and PostgreSQL.
           </p>
-          <p class="status">Open to graduate, junior and IT support roles from February 2027.</p>
-          <div class="actions">
-            <a href="#work" class="btn btn-solid">See my projects</a>
-            <a href="#contact" class="btn btn-line">Get in touch</a>
+          <p class="hero-status"><span class="dot" aria-hidden="true"></span>Open to graduate, junior and IT support roles from February 2027.</p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">See my projects</a>
+            <a href="#contact" class="btn btn-outline">Get in touch</a>
           </div>
         </div>
-        <img
-          src="assets/profile.webp"
-          alt="Frederico Orion"
-          class="intro-photo"
-          width="240"
-          height="240"
-        />
       </section>
 
-      <!-- WORK -->
-      <section id="work" class="section wrap">
-        <h2 class="section-heading">Projects</h2>
-
-        <article class="project">
-          <header class="project-head">
-            <p class="project-meta">Personal project · SA Government open data</p>
-            <h3>What five years of SA crash data actually says</h3>
-          </header>
-          <a
-            class="project-shot"
-            href="https://sa-road-data.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="assets/sa-road-data-mockup.jpg"
-              alt="SA Road Safety dashboard on a laptop and a phone, showing crash trends from 2020 to 2024"
-              loading="lazy"
-              width="1400"
-              height="1000"
-            />
-          </a>
-          <div class="project-body">
-            <dl class="project-facts">
+      <section id="projects" class="projects section-animate">
+        <div class="container">
+          <h2 class="section-title">Projects</h2>
+          <div class="projects-grid">
+          <article class="project-card featured section-animate-child">
+            <a href="https://sa-road-data.vercel.app/" class="card-preview" target="_blank" rel="noopener noreferrer" aria-label="Open the dashboard">
+              <img src="assets/sa-road-data.jpg" alt="SA Road Safety dashboard showing crash totals from 2020 to 2024" class="card-img" loading="lazy" />
+              <span class="card-preview-overlay" aria-hidden="true"></span>
+            </a>
+            <div class="card-body">
+              <div class="card-header"><span class="card-badge badge-case-study">Data analysis</span></div>
+              <p class="card-meta">Personal project · SA Government open data</p>
+              <h3 class="card-title">What five years of SA crash data actually says</h3>
+              <dl class="card-facts">
               <dt>Problem</dt>
               <dd>
                 South Australia publishes every reported road crash, but as raw
@@ -126,38 +114,20 @@
                 finding written up next to a practical recommendation.
               </dd>
             </dl>
-            <p class="project-tools">Python · React · Recharts</p>
-            <a
-              class="project-link"
-              href="https://sa-road-data.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Open the dashboard</a
-            >
-          </div>
-        </article>
-
-        <article class="project">
-          <header class="project-head">
-            <p class="project-meta">Data internship · Kaplan Business School, Adelaide · 2025</p>
-            <h3>Are the students who need help reading our emails?</h3>
-          </header>
-          <a
-            class="project-shot"
-            href="https://drive.google.com/file/d/1uHXTQBNQZl7uFmBQIGbvP7iYDbg4I2Xp/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="assets/student-email-mockup.jpg"
-              alt="Power BI dashboard showing student email engagement by academic standing"
-              loading="lazy"
-              width="1400"
-              height="1000"
-            />
-          </a>
-          <div class="project-body">
-            <dl class="project-facts">
+              <div class="card-tags"><span class="tag">Python</span><span class="tag">React</span><span class="tag">Recharts</span></div>
+              <a href="https://sa-road-data.vercel.app/" class="btn btn-sm" target="_blank" rel="noopener noreferrer">Open the dashboard →</a>
+            </div>
+          </article>
+          <article class="project-card featured section-animate-child">
+            <a href="https://drive.google.com/file/d/1uHXTQBNQZl7uFmBQIGbvP7iYDbg4I2Xp/view?usp=sharing" class="card-preview" target="_blank" rel="noopener noreferrer" aria-label="View the slides">
+              <img src="assets/preview-email.jpg" alt="Title slide of the student email engagement analysis" class="card-img" loading="lazy" />
+              <span class="card-preview-overlay" aria-hidden="true"></span>
+            </a>
+            <div class="card-body">
+              <div class="card-header"><span class="card-badge badge-case-study">Internship</span></div>
+              <p class="card-meta">Data internship · Kaplan Business School, Adelaide · 2025</p>
+              <h3 class="card-title">Are the students who need help reading our emails?</h3>
+              <dl class="card-facts">
               <dt>Problem</dt>
               <dd>
                 Kaplan sends students 3 to 4 emails a week, but the
@@ -182,33 +152,19 @@
                 advisor can follow up before their grades drop.
               </dd>
             </dl>
-            <p class="project-tools">Power BI · DAX · Excel · Campaign Monitor</p>
-            <a
-              class="project-link"
-              href="https://drive.google.com/file/d/1uHXTQBNQZl7uFmBQIGbvP7iYDbg4I2Xp/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              >View the slides</a
-            >
-          </div>
-        </article>
-
-        <article class="project">
-          <header class="project-head">
-            <p class="project-meta">Backend project</p>
-            <h3>A REST API to run a small café</h3>
-          </header>
-          <div class="project-shot">
-            <img
-              src="assets/cafe-api-mockup.jpg"
-              alt="Café API docs on a laptop, with the test run showing 16 tests passing"
-              loading="lazy"
-              width="1400"
-              height="1000"
-            />
-          </div>
-          <div class="project-body">
-            <dl class="project-facts">
+              <div class="card-tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Excel</span><span class="tag">Campaign Monitor</span></div>
+              <a href="https://drive.google.com/file/d/1uHXTQBNQZl7uFmBQIGbvP7iYDbg4I2Xp/view?usp=sharing" class="btn btn-sm" target="_blank" rel="noopener noreferrer">View the slides →</a>
+            </div>
+          </article>
+          <article class="project-card featured section-animate-child">
+            <div class="card-preview">
+              <img src="assets/preview-cafe-api.jpg" alt="Café API documentation listing the auth, menu and order endpoints" class="card-img" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-header"><span class="card-badge badge-in-progress">Back-end</span></div>
+              <p class="card-meta">Backend project</p>
+              <h3 class="card-title">A REST API to run a small café</h3>
+              <dl class="card-facts">
               <dt>Problem</dt>
               <dd>
                 A café needs one place to manage its menu and orders, and
@@ -226,32 +182,20 @@
                 and staff, checked by 16 automated tests on every change.
               </dd>
             </dl>
-            <p class="project-tools">FastAPI · PostgreSQL · Docker · JWT · pytest</p>
-            <p class="project-note">Code available on request</p>
-          </div>
-        </article>
-
-        <article class="project">
-          <header class="project-head">
-            <p class="project-meta">Personal project · Web app</p>
-            <h3>Friday Split: what to do with my pay each payday</h3>
-          </header>
-          <a
-            class="project-shot"
-            href="https://fredericoorion.github.io/friday-split/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="assets/friday-split-mockup.jpg"
-              alt="Friday Split on two phones: the welcome screen and the home screen with a savings goal"
-              loading="lazy"
-              width="1400"
-              height="1000"
-            />
-          </a>
-          <div class="project-body">
-            <dl class="project-facts">
+              <div class="card-tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">JWT</span><span class="tag">pytest</span></div>
+              <p class="project-note">Code available on request</p>
+            </div>
+          </article>
+          <article class="project-card featured section-animate-child">
+            <a href="https://fredericoorion.github.io/friday-split/" class="card-preview" target="_blank" rel="noopener noreferrer" aria-label="Try the app">
+              <img src="assets/friday-split.jpg" alt="Friday Split welcome screen on a phone" class="card-img" loading="lazy" />
+              <span class="card-preview-overlay" aria-hidden="true"></span>
+            </a>
+            <div class="card-body">
+              <div class="card-header"><span class="card-badge badge-live">Live</span></div>
+              <p class="card-meta">Personal project · Web app</p>
+              <h3 class="card-title">Friday Split: what to do with my pay each payday</h3>
+              <dl class="card-facts">
               <dt>Problem</dt>
               <dd>
                 Most budgeting apps want you to log every purchase. I wanted
@@ -271,18 +215,12 @@
                 browser test run on every change through GitHub Actions.
               </dd>
             </dl>
-            <p class="project-tools">JavaScript · PWA · GitHub Actions</p>
-            <a
-              class="project-link"
-              href="https://fredericoorion.github.io/friday-split/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Try the app</a
-            >
+              <div class="card-tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">GitHub Actions</span></div>
+              <a href="https://fredericoorion.github.io/friday-split/" class="btn btn-sm" target="_blank" rel="noopener noreferrer">Try the app →</a>
+            </div>
+          </article>
           </div>
-        </article>
-
-        <div class="also">
+          <div class="also">
           <h3>Also built</h3>
           <p>
             <a href="https://login-screen-ruddy.vercel.app/" target="_blank" rel="noopener noreferrer"
@@ -291,84 +229,81 @@
             password hashing, built to practise React Hook Form and Tailwind.
           </p>
         </div>
+        </div>
       </section>
 
-      <!-- ABOUT -->
-      <section id="about" class="section wrap narrow">
-        <h2 class="section-heading">About</h2>
-        <p>
+      <section id="about" class="about section-animate">
+        <div class="container">
+          <h2 class="section-title">About</h2>
+          <div class="about-content">
+            <p class="about-bio">
           I've always been the person friends and family call when something
           technical breaks, and I've also spent years working in hospitality,
           where the job is to read people quickly, stay calm when it gets busy,
           and make sure everyone leaves looked after.
         </p>
-        <p>
+        <p class="about-bio">
           Now I'm moving into tech full time, and I bring both sides with me.
           That's why I care about who will use what I build, so before I open
           Power BI or write an endpoint, I want to know what question someone
           is trying to answer and what they'll do with the result.
         </p>
-        <p>
+        <p class="about-bio">
           I've finished my IT degree and I'm looking for my first data or
           junior developer role in Adelaide.
         </p>
-        <p class="links-inline">
-          <a href="https://www.linkedin.com/in/fredericoorion/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/fredericoorion" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </p>
-      </section>
-
-      <!-- SKILLS -->
-      <section id="skills" class="section wrap">
-        <h2 class="section-heading">Skills</h2>
-        <div class="skills">
-          <div class="skill-group">
-            <h3>Data</h3>
-            <ul class="tool-grid">
-              <li><img src="assets/icons/powerbi.svg" alt="" width="36" height="36" />Power BI</li>
-              <li><img src="assets/icons/excel.svg" alt="" width="36" height="36" />Excel</li>
-              <li><img src="assets/icons/python.svg" alt="" width="36" height="36" />Python</li>
-              <li><img src="assets/icons/pandas.svg" alt="" width="36" height="36" />pandas</li>
-              <li><img src="assets/icons/sql.svg" alt="" width="36" height="36" />SQL</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>Backend</h3>
-            <ul class="tool-grid">
-              <li><img src="assets/icons/fastapi.svg" alt="" width="36" height="36" />FastAPI</li>
-              <li><img src="assets/icons/postgresql.svg" alt="" width="36" height="36" />PostgreSQL</li>
-              <li><img src="assets/icons/docker.svg" alt="" width="36" height="36" />Docker</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>Front end and tools</h3>
-            <ul class="tool-grid">
-              <li><img src="assets/icons/javascript.svg" alt="" width="36" height="36" />JavaScript</li>
-              <li><img src="assets/icons/react.svg" alt="" width="36" height="36" />React</li>
-              <li><img src="assets/icons/html5.svg" alt="" width="36" height="36" />HTML5</li>
-              <li><img src="assets/icons/css3.svg" alt="" width="36" height="36" />CSS3</li>
-              <li><img src="assets/icons/git.svg" alt="" width="36" height="36" />Git</li>
-              <li><img src="assets/icons/github.svg" alt="" width="36" height="36" />GitHub</li>
-              <li><img src="assets/icons/linux.svg" alt="" width="36" height="36" />Linux</li>
-              <li><img src="assets/icons/vscode.svg" alt="" width="36" height="36" />VS Code</li>
-            </ul>
+            <div class="about-links">
+              <a href="https://www.linkedin.com/in/fredericoorion/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://github.com/fredericoorion" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- CONTACT -->
-      <section id="contact" class="section wrap contact">
-        <div class="contact-intro">
-          <h2 class="section-heading">Contact</h2>
-          <p>
+      <section id="tools" class="tools section-animate">
+        <div class="container">
+          <h2 class="section-title">Skills</h2>
+          <h3 class="tools-group">Data</h3>
+          <div class="tools-grid">
+            <div class="tool-item section-animate-child"><img src="assets/icons/powerbi.svg" alt="" width="40" height="40" /><span>Power BI</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/excel.svg" alt="" width="40" height="40" /><span>Excel</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/python.svg" alt="" width="40" height="40" /><span>Python</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/pandas.svg" alt="" width="40" height="40" /><span>pandas</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/sql.svg" alt="" width="40" height="40" /><span>SQL</span></div>
+          </div>
+          <h3 class="tools-group">Backend</h3>
+          <div class="tools-grid">
+            <div class="tool-item section-animate-child"><img src="assets/icons/fastapi.svg" alt="" width="40" height="40" /><span>FastAPI</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/postgresql.svg" alt="" width="40" height="40" /><span>PostgreSQL</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/docker.svg" alt="" width="40" height="40" /><span>Docker</span></div>
+          </div>
+          <h3 class="tools-group">Front end and tools</h3>
+          <div class="tools-grid">
+            <div class="tool-item section-animate-child"><img src="assets/icons/javascript.svg" alt="" width="40" height="40" /><span>JavaScript</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/react.svg" alt="" width="40" height="40" /><span>React</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/html5.svg" alt="" width="40" height="40" /><span>HTML5</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/css3.svg" alt="" width="40" height="40" /><span>CSS3</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/git.svg" alt="" width="40" height="40" /><span>Git</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/github.svg" alt="" width="40" height="40" /><span>GitHub</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/linux.svg" alt="" width="40" height="40" /><span>Linux</span></div>
+            <div class="tool-item section-animate-child"><img src="assets/icons/vscode.svg" alt="" width="40" height="40" /><span>VS Code</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact section-animate">
+        <div class="container">
+          <h2 class="section-title">Contact</h2>
+          <div class="contact-inner">
+            <div class="contact-info">
+              <p class="contact-blurb">
             Hiring for a data or junior developer role in Adelaide? Send me a
             message here and I'll reply within a day or two. You can also find
             me on
             <a href="https://www.linkedin.com/in/fredericoorion/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
           </p>
-        </div>
-
-        <form
+            </div>
+            <form
           id="contact-form"
           class="contact-form"
           action="https://formspree.io/f/xgoqrdep"
@@ -381,36 +316,80 @@
             <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off" />
           </div>
 
-          <label for="name">Name</label>
+          <div class="form-group">
+            <label for="name">Name</label>
           <input type="text" id="name" name="name" autocomplete="name" />
           <span class="form-error" id="name-error" aria-live="polite"></span>
+          </div>
 
-          <label for="email">Email</label>
+          <div class="form-group">
+            <label for="email">Email</label>
           <input type="email" id="email" name="email" autocomplete="email" />
           <span class="form-error" id="email-error" aria-live="polite"></span>
+          </div>
 
-          <label for="message">Message</label>
+          <div class="form-group">
+            <label for="message">Message</label>
           <textarea id="message" name="message" rows="5"></textarea>
           <span class="form-error" id="message-error" aria-live="polite"></span>
+          </div>
 
-          <button type="submit" class="btn btn-solid">Send message</button>
+          <button type="submit" class="btn btn-primary">Send message</button>
           <p class="form-status" id="form-status" aria-live="polite"></p>
         </form>
 
         <div id="form-success" class="form-success" hidden>
           <p>Thanks, your message is on its way. I'll get back to you soon.</p>
         </div>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <span>© 2026 Frederico Orion</span>
-        <span>
-          <a href="https://www.linkedin.com/in/fredericoorion/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          ·
-          <a href="https://github.com/fredericoorion" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </span>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span class="footer-copy">© 2026 Frederico Orion</span>
+
+        <div class="footer-links">
+          <a
+            href="https://www.linkedin.com/in/fredericoorion/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/fredericoorion"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              />
+            </svg>
+          </a>
+        </div>
       </div>
     </footer>
 
