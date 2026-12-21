@@ -22,7 +22,7 @@ Personal portfolio site. Plain HTML, CSS and a little JavaScript, served by GitH
 
 - `index.html`: all page content, including the project write-ups
 - `styles.css`: layout, colours and the scroll fade-ins
-- `script.js`: scroll fade-ins and the contact form checks and sending (Formspree)
+- `script.js`: scroll fade-ins, the phone menu, and the contact form checks and sending (Formspree)
 - `assets/`: profile photo, social preview image (`og-image.png`, 1200x630), app icons, project pictures (`assets/projects/`), tool icons (`assets/icons/`) and fonts (`assets/fonts/`, Syne and Outfit, SIL Open Font License)
 
 ## Adding a project
