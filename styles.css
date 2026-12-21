@@ -7,6 +7,7 @@
   --text: #1c1f1e;
   --muted: #545b58;
   --line: #e1ddd3;
+  --band: #ede9e0;
   --accent: #1f5f56;
   --accent-dark: #15443d;
   --accent-soft: #e3eeeb;
@@ -235,6 +236,20 @@ h3 {
   border-top: 1px solid var(--line);
 }
 
+/* Alternate sections get a soft full-width band */
+#work,
+#skills {
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+  border-top: none;
+}
+
+#work + .section,
+#skills + .section {
+  border-top: none;
+}
+
 .section-heading {
   font-size: 1.75rem;
   margin-bottom: 32px;
@@ -454,8 +469,9 @@ h3 {
 
   .intro-photo {
     order: -1;
-    width: 112px;
-    height: 112px;
+    justify-self: center;
+    width: 200px;
+    height: 200px;
   }
 
   .project,
