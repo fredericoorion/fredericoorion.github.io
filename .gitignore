@@ -12,3 +12,8 @@ desktop.ini
 # Editor folders
 .vscode/
 .idea/
+
+# Automatic checks
+node_modules/
+tests/test-results/
+tests/playwright-report/

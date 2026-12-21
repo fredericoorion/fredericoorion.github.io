@@ -1,5 +1,7 @@
 # Frederico Orion: portfolio
 
+[![Site checks](https://github.com/fredericoorion/fredericoorion.github.io/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/fredericoorion/fredericoorion.github.io/actions/workflows/checks.yml)
+
 Personal portfolio site. Plain HTML, CSS and a little JavaScript, served by GitHub Pages with no build step.
 
 **Live site:** [fredericoorion.github.io](https://fredericoorion.github.io)
@@ -24,6 +26,26 @@ Personal portfolio site. Plain HTML, CSS and a little JavaScript, served by GitH
 - `styles.css`: layout, colours and the scroll fade-ins, with one project per screen
 - `script.js`: scroll fade-ins, settling on one project at a time, and the contact form checks and sending (Formspree)
 - `assets/`: profile photo, social preview image (`og-image.png`, 1200x630), app icons, project pictures (`assets/projects/`), tool icons (`assets/icons/`) and fonts (`assets/fonts/`, Syne and Outfit, SIL Open Font License)
+- `tests/`: automatic checks, see below
+
+## Automatic checks
+
+GitHub Actions checks every pull request and every change to `main`, plus once a week in case a linked site goes down.
+
+- **Links:** menu links, pictures and files all exist, and links to other sites open
+- **Layout:** nothing is cut off or too wide on six screen sizes, from a 320px phone to a large monitor, and the contact form works (sending is faked)
+- **Speed:** Lighthouse on a simulated phone, with a performance score of at least 90
+- **Accessibility:** axe finds no WCAG 2.2 A or AA problems, such as weak contrast or missing labels
+
+To run them on a computer with Node.js 22.19 or later:
+
+```sh
+cd tests
+npm ci
+npx playwright install chromium
+npm test
+npm run links
+```
 
 ## Adding a project
 
