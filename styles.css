@@ -316,7 +316,11 @@ h3 {
 }
 
 .also p {
-  margin: 0;
+  margin: 0 0 8px;
+}
+
+.also p:last-child {
+  margin-bottom: 0;
 }
 
 /* About */
