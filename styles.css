@@ -454,8 +454,9 @@ h3 {
 
   .intro-photo {
     order: -1;
-    width: 112px;
-    height: 112px;
+    justify-self: center;
+    width: 200px;
+    height: 200px;
   }
 
   .project,
