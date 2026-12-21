@@ -194,6 +194,8 @@ h3 {
   height: 240px;
   border-radius: 50%;
   object-fit: cover;
+  border: 5px solid var(--surface);
+  box-shadow: 0 0 0 3px var(--accent), 0 10px 28px rgba(28, 31, 30, 0.14);
 }
 
 /* Buttons */
@@ -270,9 +272,10 @@ h3 {
 }
 
 .project-shot img {
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  box-shadow: 0 6px 20px rgba(28, 31, 30, 0.08);
+  border-radius: 12px;
+  border: 6px solid var(--surface);
+  outline: 1px solid var(--line);
+  box-shadow: 0 10px 28px rgba(28, 31, 30, 0.12);
 }
 
 .project-meta {
@@ -306,6 +309,13 @@ h3 {
 .project-tools {
   margin: 4px 0 12px;
   font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.project-note {
+  margin: 0;
+  font-size: 0.95rem;
+  font-style: italic;
   color: var(--muted);
 }
 
@@ -353,18 +363,40 @@ h3 {
 
 .skills {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 32px;
 }
 
 .skills h3 {
   font-size: 1.1rem;
-  margin-bottom: 6px;
+  margin-bottom: 12px;
 }
 
-.skills p {
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+  list-style: none;
   margin: 0;
-  color: var(--muted);
+  padding: 0;
+}
+
+.tool-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.tool-grid img {
+  width: 36px;
+  height: 36px;
 }
 
 /* Contact */

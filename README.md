@@ -4,12 +4,25 @@ Personal portfolio site. Plain HTML, CSS and a little JavaScript, served by GitH
 
 **Live site:** [fredericoorion.github.io](https://fredericoorion.github.io)
 
+## Links
+
+- Portfolio: [fredericoorion.github.io](https://fredericoorion.github.io)
+- LinkedIn: [linkedin.com/in/fredericoorion](https://www.linkedin.com/in/fredericoorion/)
+- GitHub: [github.com/fredericoorion](https://github.com/fredericoorion)
+
+### Projects
+
+- [SA Road Safety Analysis](https://sa-road-data.vercel.app/): public dashboard of SA Government crash data, 2020 to 2024
+- [Student Email Engagement Analysis](https://drive.google.com/file/d/1uHXTQBNQZl7uFmBQIGbvP7iYDbg4I2Xp/view?usp=sharing): Power BI project slides from my Kaplan Business School internship
+- [Login and register app](https://login-screen-ruddy.vercel.app/): React app with form validation
+- Café management REST API and Friday Split: code available on request
+
 ## Files
 
 - `index.html`: all page content, including the project write-ups
 - `styles.css`: layout and colours
 - `script.js`: contact form validation and submission (Formspree)
-- `assets/`: screenshots, profile photo and the social preview image (`og-image.png`, 1200x630)
+- `assets/`: screenshots, profile photo, social preview image (`og-image.png`, 1200x630) and tool icons (`assets/icons/`)
 
 ## Adding a project
 
