@@ -276,10 +276,13 @@ h3 {
 }
 
 .project-shot img {
-  border-radius: 12px;
-  border: 6px solid var(--bg);
-  outline: 1px solid var(--line);
-  box-shadow: 0 10px 28px rgba(28, 31, 30, 0.12);
+  border-radius: 10px;
+}
+
+.project-head {
+  grid-column: 1 / -1;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
 }
 
 .project-meta {
@@ -292,8 +295,8 @@ h3 {
 }
 
 .project h3 {
-  font-size: 1.4rem;
-  margin-bottom: 16px;
+  font-size: 1.5rem;
+  margin: 0;
 }
 
 .project-facts {
