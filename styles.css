@@ -347,6 +347,29 @@ a:hover {
   transform: translateY(-2px);
 }
 
+/* The main action on a project that people can open and use */
+.btn-try {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(108, 92, 172, 0.28);
+}
+
+.btn-try:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(108, 92, 172, 0.36);
+  transform: translateY(-2px);
+}
+
+.btn-try:hover .arrow {
+  translate: 3px 0;
+}
+
 .btn-line {
   background: var(--surface);
   border-color: var(--field);
@@ -685,6 +708,19 @@ html {
   border-bottom: 1px solid var(--line);
 }
 
+/* The button sits beside the title, so it shows before any scrolling */
+.project-head:has(.btn-try) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 28px;
+}
+
+.project-head .btn-try {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
 .project-meta {
   margin: 0 0 6px;
   color: var(--muted);
@@ -693,6 +729,7 @@ html {
 }
 
 .project h3 {
+  text-wrap: balance;
   font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.7rem);
   line-height: 1.2;
 }
@@ -1098,6 +1135,18 @@ a.project-shot:focus-visible::after {
 
   .project {
     padding: 20px;
+  }
+
+  /* Full-width button under the title */
+  .project-head:has(.btn-try) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-head .btn-try {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 16px;
+    padding-block: 14px;
   }
 
   .slide {
