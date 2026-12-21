@@ -15,7 +15,8 @@ Personal portfolio site. Plain HTML, CSS and a little JavaScript, served by GitH
 - [SA Road Safety Analysis](https://sa-road-data.vercel.app/): public dashboard of SA Government crash data, 2020 to 2024
 - [Student Email Engagement Analysis](https://drive.google.com/file/d/1uHXTQBNQZl7uFmBQIGbvP7iYDbg4I2Xp/view?usp=sharing): Power BI project slides from my Kaplan Business School internship
 - [Login and register app](https://login-screen-ruddy.vercel.app/): React app with form validation
-- Café management REST API and Friday Split: code available on request
+- [Friday Split](https://fredericoorion.github.io/friday-split/): weekly payday budgeting web app (works offline)
+- Café management REST API: code available on request
 
 ## Files
 
