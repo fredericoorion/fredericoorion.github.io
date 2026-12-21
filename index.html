@@ -291,12 +291,14 @@
               </div>
             </div>
 
-            <!-- Contact form
-               To wire up submission with Formspree:
-                 1. Sign up at formspree.io and create a form
-                 2. Add action="https://formspree.io/f/YOUR_ID" method="POST" to the <form> below
-               No JS changes needed — validation still runs before the form submits. -->
-            <form id="contact-form" class="contact-form" novalidate>
+            <!-- Contact form: submits to Formspree (script.js validates, then posts to this action) -->
+            <form
+              id="contact-form"
+              class="contact-form"
+              action="https://formspree.io/f/xgoqrdep"
+              method="POST"
+              novalidate
+            >
               <div class="form-group">
                 <label for="name">Name</label>
                 <input
