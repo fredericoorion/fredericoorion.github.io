@@ -309,6 +309,13 @@ h3 {
   color: var(--muted);
 }
 
+.project-note {
+  margin: 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
 .project-link {
   font-weight: 600;
 }
