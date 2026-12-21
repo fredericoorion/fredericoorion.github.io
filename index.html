@@ -2,6 +2,11 @@
 <html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Frederico Orion | IT Graduate, Adelaide</title>
     <meta
@@ -346,6 +351,12 @@
           method="POST"
           novalidate
         >
+          <!-- Spam trap: hidden from people, bots fill it in and Formspree drops the message -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
+
           <label for="name">Name</label>
           <input type="text" id="name" name="name" autocomplete="name" />
           <span class="form-error" id="name-error" aria-live="polite"></span>
