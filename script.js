@@ -1,6 +1,7 @@
 /* Frederico Orion portfolio
-   1. Motion: sections, cards and tiles fade up as they scroll into view, the
-      top bar changes once you scroll, and the menu shows where you are.
+   1. Motion: sections, cards and tiles fade up as they scroll into view,
+      projects settle into view one at a time, the top bar changes once you
+      scroll, and the menu shows where you are.
    2. Contact form: checks the fields, then sends them to Formspree.
 
    This file loads in the <head>, so the fade-in styles are ready before the
@@ -26,6 +27,7 @@
     if (motion) {
       splitHeadline();
       initReveal();
+      initProjectSettle();
     }
     initContactForm();
   });
@@ -161,6 +163,123 @@
     document.querySelectorAll("[data-reveal], [data-reveal-group]").forEach(function (el) {
       observer.observe(el);
     });
+  }
+
+  /* Projects, one at a time. When scrolling stops with two projects on
+     screen, the page glides so that only one shows:
+     - if you had already seen the end of the project you were leaving, it
+       moves on to the next one in the direction you scrolled;
+     - otherwise it stays with the one you can see more of.
+     Only scrolling by hand (touch, wheel or keys) counts, so links, find in
+     page and tabbing never move the page, and nothing moves while you read
+     inside a project or anywhere else on the page. */
+  function initProjectSettle() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".project"));
+    if (cards.length < 2 || !window.scrollTo) return;
+
+    var scrollKeys = ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Spacebar", "Home", "End"];
+    var hasScrollEnd = "onscrollend" in window;
+    var restY = window.scrollY;
+    var byHand = false;
+    var gliding = false;
+    var touching = false;
+    var timer = 0;
+
+    function scrolledByHand() {
+      byHand = true;
+      gliding = false;
+    }
+
+    function touchDone() {
+      touching = false;
+      if (!hasScrollEnd) waitForStop();
+    }
+
+    // Browsers without the scrollend event: the scroll has stopped once it
+    // has been still for a moment.
+    function waitForStop() {
+      clearTimeout(timer);
+      timer = setTimeout(scrollStopped, 160);
+    }
+
+    function isTyping(el) {
+      return el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    }
+
+    window.addEventListener("wheel", scrolledByHand, { passive: true });
+    window.addEventListener(
+      "touchstart",
+      function () {
+        touching = true;
+        scrolledByHand();
+      },
+      { passive: true }
+    );
+    window.addEventListener("touchend", touchDone, { passive: true });
+    window.addEventListener("touchcancel", touchDone, { passive: true });
+    window.addEventListener("keydown", function (event) {
+      if (event.key === "Tab") byHand = false;
+      else if (scrollKeys.indexOf(event.key) !== -1 && !isTyping(event.target)) scrolledByHand();
+    });
+    // A tap or click on a link that scrolls the page is not scrolling by hand
+    document.addEventListener(
+      "click",
+      function () {
+        byHand = false;
+      },
+      true
+    );
+
+    if (hasScrollEnd) window.addEventListener("scrollend", scrollStopped);
+    else window.addEventListener("scroll", waitForStop, { passive: true });
+
+    function scrollStopped() {
+      if (touching) return;
+      var y = window.scrollY;
+      if (gliding || !byHand) {
+        gliding = false;
+        restY = y;
+        return;
+      }
+      byHand = false;
+      var target = settleTarget(y);
+      if (target === null || Math.abs(target - y) < 2) {
+        restY = y;
+        return;
+      }
+      gliding = true;
+      window.scrollTo({ top: target, behavior: "smooth" });
+    }
+
+    function settleTarget(y) {
+      var top = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      var bottom = window.innerHeight;
+      var view = bottom - top;
+      var shown = [];
+      cards.forEach(function (card) {
+        var r = card.getBoundingClientRect();
+        var seen = Math.min(r.bottom, bottom) - Math.max(r.top, top);
+        if (seen > 24) shown.push({ card: card, r: r, share: seen / Math.min(r.height, view) });
+      });
+      if (shown.length !== 2) return null;
+
+      var upper = shown[0];
+      var lower = shown[1];
+      var moved = y - restY;
+      var pick;
+      if (moved > 8 && upper.r.bottom + y <= restY + bottom + 2) pick = lower;
+      else if (moved < -8 && lower.r.top + y >= restY + top - 2) pick = upper;
+      else pick = upper.share >= lower.share ? upper : lower;
+
+      // Line the project's slide up under the top bar. A slide taller than the
+      // screen shows the end nearest the other project instead.
+      var slide = pick.card.closest(".slide") || pick.card;
+      var s = slide.getBoundingClientRect();
+      var target = y + s.top - top;
+      if (s.height > view + 1 && pick === upper) target = y + s.bottom - bottom;
+      var max = document.documentElement.scrollHeight - bottom;
+      return Math.max(0, Math.min(Math.round(target), max));
+    }
   }
 
   /* Contact form: checks the fields, then sends them to Formspree. */
