@@ -114,6 +114,9 @@ h3 {
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--serif);
   font-weight: 700;
   font-size: 1.1rem;
