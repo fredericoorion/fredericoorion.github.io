@@ -647,23 +647,10 @@ a:hover {
 
 /* 8. Projects */
 
-/* One project at a time: the page settles on each project in turn, so two
-   projects are never half in view. A project taller than the screen (on
-   phones) scrolls freely inside, and the rest of the page scrolls as normal. */
-html {
-  scroll-snap-type: y mandatory;
-}
-
-.intro,
-.slide,
-.after-work {
-  scroll-snap-align: start;
-}
-
-.site-footer {
-  scroll-snap-align: end;
-}
-
+/* One project per screen: each project sits in its own slide, as tall as the
+   screen under the top bar, with the card in the middle. When scrolling stops
+   with two projects in view, script.js glides to one of them. Nothing moves
+   while you read inside a project or anywhere else on the page. */
 .slide {
   display: flex;
   flex-direction: column;
@@ -671,7 +658,6 @@ html {
   min-height: calc(100vh - var(--header-h) - 12px);
   min-height: calc(100svh - var(--header-h) - 12px);
   padding-block: 24px;
-  scroll-snap-stop: always;
 }
 
 .slide > .section-heading {
