@@ -21,10 +21,10 @@ Personal portfolio site. Plain HTML, CSS and a little JavaScript, served by GitH
 ## Files
 
 - `index.html`: all page content, including the project write-ups
-- `styles.css`: layout and colours
-- `script.js`: contact form validation and submission (Formspree)
-- `assets/`: screenshots, profile photo, social preview image (`og-image.png`, 1200x630) and tool icons (`assets/icons/`)
+- `styles.css`: layout, colours, the scroll fade-ins and the one-project-at-a-time scrolling
+- `script.js`: scroll fade-ins and the contact form checks and sending (Formspree)
+- `assets/`: profile photo, social preview image (`og-image.png`, 1200x630), app icons, project pictures (`assets/projects/`), tool icons (`assets/icons/`) and fonts (`assets/fonts/`, Syne and Outfit, SIL Open Font License)
 
 ## Adding a project
 
-Copy one `<article class="project">` block in `index.html` and fill in the problem, what you did and the result. Keep screenshots around 1400px wide.
+Copy one `<div class="slide">` block (it holds one `<article class="project">`) in `index.html` and fill in the problem, what you did and the result. Each slide is one stop when scrolling. Add `flip` to the article's class to put the picture on the right. Save the picture in `assets/projects/` as WebP, 1400px and 800px wide, with a transparent background so it sits well on the page.
