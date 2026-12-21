@@ -1,7 +1,7 @@
 /* Frederico Orion portfolio
    Light design in the colours and fonts of the original site: charcoal text,
-   a muted purple accent, Syne for headings and Outfit for text (both served
-   from assets/fonts). Plain CSS, no build step.
+   a plum and peach intro over neutral sections, Syne for headings and Outfit
+   for text (both served from assets/fonts). Plain CSS, no build step.
 
    Contents
      1. Fonts and colours
@@ -45,16 +45,21 @@
 
 :root {
   --bg: #ffffff;
-  --band: #f4f3f8;
+  --band: #f6f5f7;
   --surface: #ffffff;
   --ink: #22222a;
   --muted: #5b5c68;
-  --line: #e6e4ee;
-  --field: #cfcdda;
-  --accent: #6c5cac;
-  --accent-ink: #574a96;
-  --accent-soft: #efedf8;
+  --line: #e6e4e8;
+  --field: #cecbd1;
+  --accent: #22222a;
+  --accent-ink: #000000;
+  --accent-soft: #f0eff1;
   --error: #b3372b;
+
+  /* Intro: plum with peach details. --fade is how tall the fade into Projects is. */
+  --plum: #3d1a36;
+  --peach: #f6bd9f;
+  --fade: clamp(200px, 30vh, 300px);
 
   --heading: "Syne", "Outfit", system-ui, sans-serif;
   --body: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -135,7 +140,7 @@ a:hover {
 }
 
 ::selection {
-  background: rgba(108, 92, 172, 0.22);
+  background: rgba(34, 34, 42, 0.22);
 }
 
 .wrap {
@@ -343,7 +348,7 @@ a:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(108, 92, 172, 0.28);
+  box-shadow: 0 10px 24px rgba(34, 34, 42, 0.28);
   transform: translateY(-2px);
 }
 
@@ -355,14 +360,14 @@ a:hover {
   font-size: 1.05rem;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 8px 20px rgba(108, 92, 172, 0.28);
+  box-shadow: 0 8px 20px rgba(34, 34, 42, 0.28);
 }
 
 .btn-try:hover {
   background: var(--accent-ink);
   border-color: var(--accent-ink);
   color: #fff;
-  box-shadow: 0 12px 28px rgba(108, 92, 172, 0.36);
+  box-shadow: 0 12px 28px rgba(34, 34, 42, 0.36);
   transform: translateY(-2px);
 }
 
@@ -395,6 +400,19 @@ a:hover {
 
 /* 5. Top bar */
 
+/* Light text and peach details on plum: the intro, and the top bar over it */
+.intro,
+.site-header:not(.is-scrolled),
+.site-header.on-intro {
+  --ink: #ffffff;
+  --muted: #d9cfd7;
+  --accent: var(--peach);
+  --accent-ink: var(--peach);
+  --surface: var(--plum);
+  --field: rgba(255, 255, 255, 0.4);
+  --line: transparent;
+}
+
 .site-header {
   position: fixed;
   inset: 0 0 auto;
@@ -411,6 +429,15 @@ a:hover {
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
   border-bottom-color: var(--line);
+}
+
+.site-header.is-scrolled.on-intro {
+  background: rgba(61, 26, 54, 0.94);
+}
+
+/* Without JavaScript the bar can't change colour, so it stays with the intro */
+html:not(.js) .site-header {
+  position: absolute;
 }
 
 .header-inner {
@@ -486,16 +513,29 @@ a:hover {
   padding: calc(var(--header-h) + 48px) 0 104px;
   overflow: clip;
   isolation: isolate;
+  background: var(--plum);
+  color: var(--ink);
 }
 
-/* Faint purple grid, a nod to the first version of the site */
+.intro .btn-solid {
+  background: var(--peach);
+  border-color: var(--peach);
+  color: #22222a;
+}
+
+.intro .btn-solid:hover {
+  background: #fff;
+  border-color: #fff;
+}
+
+/* Faint grid, a nod to the first version of the site */
 .intro-grid {
   position: absolute;
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(rgba(108, 92, 172, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(108, 92, 172, 0.1) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   background-size: 48px 48px;
   background-position: center center;
   -webkit-mask-image: radial-gradient(ellipse 62% 70% at 68% 46%, #000 18%, transparent 100%);
@@ -544,7 +584,7 @@ a:hover {
   margin-top: 32px;
 }
 
-/* Round photo with a white gap and a purple ring */
+/* Round photo with a plum gap and a peach ring */
 .intro-photo {
   width: 260px;
   height: 260px;
@@ -573,7 +613,7 @@ a:hover {
   height: 52px;
   margin-inline: auto;
   overflow: hidden;
-  background: linear-gradient(to bottom, transparent, rgba(34, 34, 42, 0.2));
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.35));
 }
 
 .scroll-cue::after {
@@ -593,7 +633,7 @@ a:hover {
   }
 }
 
-/* 7. Sections. Alternate sections get a pale lilac band, and its top and
+/* 7. Sections. Alternate sections get a pale grey band, and its top and
    bottom edges fade into the page so one section flows into the next. */
 
 .section {
@@ -604,20 +644,49 @@ a:hover {
 .band {
   background: linear-gradient(
     to bottom,
-    rgba(244, 243, 248, 0) 0,
-    rgba(244, 243, 248, 0.16) calc(var(--seam) * 0.25),
-    rgba(244, 243, 248, 0.5) calc(var(--seam) * 0.5),
-    rgba(244, 243, 248, 0.84) calc(var(--seam) * 0.75),
+    rgba(246, 245, 247, 0) 0,
+    rgba(246, 245, 247, 0.16) calc(var(--seam) * 0.25),
+    rgba(246, 245, 247, 0.5) calc(var(--seam) * 0.5),
+    rgba(246, 245, 247, 0.84) calc(var(--seam) * 0.75),
     var(--band) var(--seam),
     var(--band) calc(100% - var(--seam)),
-    rgba(244, 243, 248, 0.84) calc(100% - var(--seam) * 0.75),
-    rgba(244, 243, 248, 0.5) calc(100% - var(--seam) * 0.5),
-    rgba(244, 243, 248, 0.16) calc(100% - var(--seam) * 0.25),
-    rgba(244, 243, 248, 0) 100%
+    rgba(246, 245, 247, 0.84) calc(100% - var(--seam) * 0.75),
+    rgba(246, 245, 247, 0.5) calc(100% - var(--seam) * 0.5),
+    rgba(246, 245, 247, 0.16) calc(100% - var(--seam) * 0.25),
+    rgba(246, 245, 247, 0) 100%
   );
 }
 
-/* Section title with a short purple bar under it that draws in */
+/* Projects starts with the plum of the intro fading into the grey band.
+   The steps are eased so neither end of the fade shows as a line. */
+#work {
+  padding-top: calc(var(--fade) + 24px);
+  scroll-margin-top: calc(-1 * var(--fade));
+  background:
+    linear-gradient(
+        to bottom,
+        var(--plum),
+        #421f3b 10%,
+        #4f2e48 20%,
+        #63445c 30%,
+        #7b6075 40%,
+        #968091 50%,
+        #b2a1ae 60%,
+        #ccc1ca 70%,
+        #e1dce1 80%,
+        #f0eef1 90%,
+        var(--band)
+      )
+      top / 100% var(--fade) no-repeat,
+    linear-gradient(
+      to bottom,
+      var(--band) calc(100% - var(--seam)),
+      rgba(246, 245, 247, 0.5) calc(100% - var(--seam) * 0.5),
+      rgba(246, 245, 247, 0) 100%
+    );
+}
+
+/* Section title with a short dark bar under it that draws in */
 .section-heading {
   display: inline-block;
   margin-bottom: clamp(32px, 4.5vw, 48px);
@@ -682,7 +751,7 @@ a:hover {
 }
 
 .project:hover {
-  border-color: #d9d6e8;
+  border-color: #d8d5db;
   box-shadow:
     0 1px 2px rgba(34, 34, 42, 0.05),
     0 18px 44px rgba(34, 34, 42, 0.09);
@@ -840,7 +909,7 @@ a.project-shot:focus-visible::after {
 .also {
   margin-top: 28px;
   padding: 20px 24px;
-  border: 1px dashed #cdc8e2;
+  border: 1px dashed #c8c5cc;
   border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.7);
 }
@@ -915,7 +984,7 @@ a.project-shot:focus-visible::after {
 .tool:hover {
   transform: translateY(-5px);
   border-color: var(--accent);
-  box-shadow: 0 12px 26px rgba(108, 92, 172, 0.14);
+  box-shadow: 0 12px 26px rgba(34, 34, 42, 0.14);
 }
 
 .tool img {
@@ -976,7 +1045,7 @@ a.project-shot:focus-visible::after {
 .contact-form textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(108, 92, 172, 0.2);
+  box-shadow: 0 0 0 3px rgba(34, 34, 42, 0.2);
 }
 
 .contact-form input.error,

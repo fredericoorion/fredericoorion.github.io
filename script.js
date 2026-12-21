@@ -57,13 +57,19 @@
     });
   }
 
-  /* Top bar: gets .is-scrolled once the page has moved, so it can get a background. */
+  /* Top bar: gets .is-scrolled once the page has moved, so it can get a background,
+     and .on-intro while it is still over the plum intro. */
   function initHeader() {
     var header = document.querySelector("[data-header]");
     if (!header) return;
+    var intro = document.querySelector(".intro");
     var queued = false;
     function update() {
       header.classList.toggle("is-scrolled", window.scrollY > 12);
+      header.classList.toggle(
+        "on-intro",
+        !!intro && intro.getBoundingClientRect().bottom > header.offsetHeight
+      );
       queued = false;
     }
     window.addEventListener(
