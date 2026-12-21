@@ -624,6 +624,37 @@ a:hover {
 
 /* 8. Projects */
 
+/* One project at a time: the page settles on each project in turn, so two
+   projects are never half in view. A project taller than the screen (on
+   phones) scrolls freely inside, and the rest of the page scrolls as normal. */
+html {
+  scroll-snap-type: y mandatory;
+}
+
+.intro,
+.slide,
+.after-work {
+  scroll-snap-align: start;
+}
+
+.site-footer {
+  scroll-snap-align: end;
+}
+
+.slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-h) - 12px);
+  min-height: calc(100svh - var(--header-h) - 12px);
+  padding-block: 24px;
+  scroll-snap-stop: always;
+}
+
+.slide > .section-heading {
+  align-self: flex-start;
+}
+
 .project {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
@@ -645,10 +676,6 @@ a:hover {
   box-shadow:
     0 1px 2px rgba(34, 34, 42, 0.05),
     0 18px 44px rgba(34, 34, 42, 0.09);
-}
-
-.project + .project {
-  margin-top: 28px;
 }
 
 .project-head {
@@ -682,7 +709,7 @@ a:hover {
   overflow: hidden;
 }
 
-.project:nth-of-type(even) .project-shot {
+.project.flip .project-shot {
   order: 2;
 }
 
@@ -730,7 +757,7 @@ a.project-shot:focus-visible::after {
     transform 0.7s var(--ease);
 }
 
-.motion .project:nth-of-type(even) .project-shot img {
+.motion .project.flip .project-shot img {
   translate: 32px 0;
 }
 
@@ -1021,12 +1048,12 @@ a.project-shot:focus-visible::after {
     gap: 20px;
   }
 
-  .project:nth-of-type(even) .project-shot {
+  .project.flip .project-shot {
     order: 0;
   }
 
   .motion .project .project-shot img,
-  .motion .project:nth-of-type(even) .project-shot img {
+  .motion .project.flip .project-shot img {
     translate: 0 24px;
   }
 
@@ -1071,6 +1098,10 @@ a.project-shot:focus-visible::after {
 
   .project {
     padding: 20px;
+  }
+
+  .slide {
+    padding-block: 16px;
   }
 
   .tool-grid {
@@ -1150,5 +1181,14 @@ a.project-shot:focus-visible::after {
     scale: none !important;
     filter: none !important;
     animation: none !important;
+  }
+
+  .slide {
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  .slide + .slide {
+    margin-top: 28px;
   }
 }
