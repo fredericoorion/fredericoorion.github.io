@@ -38,4 +38,4 @@ LinkedIn keeps old previews for about a week. Paste the site address into its [P
 
 ## Adding a project
 
-Copy one `<div class="slide">` block (it holds one `<article class="project">`) in `index.html` and fill in the problem, what you did and the result. Each slide is one stop when scrolling. Add `flip` to the article's class to put the picture on the right. Save the picture in `assets/projects/` as WebP, 1400px and 800px wide, with a transparent background so it sits well on the page.
+Copy one `<div class="slide">` block (it holds one `<article class="project">`) in `index.html` and fill in the problem, what you did and the result. Each slide is one stop when scrolling. Add `flip` to the article's class to put the picture on the right. Save the picture in `assets/projects/` as WebP, 1200px and 800px wide, with a transparent background and little empty space around it, because it sits straight on the white card.
