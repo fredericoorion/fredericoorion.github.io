@@ -310,6 +310,10 @@ h3 {
   color: var(--muted);
 }
 
+.project-stats li:only-child {
+  flex: 0 1 300px;
+}
+
 .project-stats strong {
   display: block;
   font-family: var(--serif);
