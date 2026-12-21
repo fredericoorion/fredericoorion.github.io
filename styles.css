@@ -525,6 +525,7 @@ a:hover {
 
 .lede {
   max-width: 36em;
+  text-wrap: pretty;
   margin: 24px 0 0;
   color: var(--muted);
   font-size: 1.15rem;
