@@ -36,7 +36,7 @@
      sentence as one piece of text from a hidden copy. */
   function splitHeadline() {
     document.querySelectorAll("[data-split]").forEach(function (heading) {
-      var text = heading.textContent.replace(/\s+/g, " ").trim();
+      var text = heading.textContent.replace(/[ \t\r\n]+/g, " ").trim();
       var plain = document.createElement("span");
       var shown = document.createElement("span");
       plain.className = "visually-hidden";
