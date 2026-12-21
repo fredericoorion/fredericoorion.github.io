@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU">
+  <!-- Source of assets/social-preview.jpg, the picture shown when the site is
+       shared. Colours and fonts come from styles.css, so after a colour change
+       just save the picture again (see "Updating the link preview" in README). -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Link preview picture</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: linear-gradient(105deg, var(--bg) 48%, var(--accent-soft) 100%);
+      }
+      .text {
+        position: absolute;
+        left: 64px;
+        top: 0;
+        bottom: 12px;
+        width: 600px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font: 700 34px/1.2 var(--heading);
+      }
+      .who img {
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px var(--surface), 0 0 0 7px var(--accent);
+      }
+      h1 {
+        margin: 40px 0 28px;
+        font-size: 60px;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+      .roles {
+        margin: 0;
+        color: var(--accent-ink);
+        font-size: 30px;
+        font-weight: 500;
+        line-height: 1.3;
+      }
+      .shot {
+        position: absolute;
+        left: 592px;
+        top: 122px;
+        width: 600px;
+        max-width: none;
+      }
+      .bar {
+        position: absolute;
+        inset: auto 0 0;
+        height: 12px;
+        background: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="text">
+      <div class="who"><img src="../assets/profile.webp" alt="" />Frederico Orion</div>
+      <h1>I build things people can actually use.</h1>
+      <p class="roles">Data and backend projects, Adelaide</p>
+    </div>
+    <img class="shot" src="../assets/projects/sa-road-data-1400.webp" alt="" />
+    <div class="bar"></div>
+  </body>
+</html>

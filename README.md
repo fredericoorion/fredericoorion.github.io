@@ -23,7 +23,18 @@ Personal portfolio site. Plain HTML, CSS and a little JavaScript, served by GitH
 - `index.html`: all page content, including the project write-ups
 - `styles.css`: layout, colours and the scroll fade-ins, with one project per screen
 - `script.js`: scroll fade-ins, settling on one project at a time, and the contact form checks and sending (Formspree)
-- `assets/`: profile photo, social preview image (`og-image.png`, 1200x630), app icons, project pictures (`assets/projects/`), tool icons (`assets/icons/`) and fonts (`assets/fonts/`, Syne and Outfit, SIL Open Font License)
+- `assets/`: profile photo, link preview picture (`social-preview.jpg`, 1200x630), app icons, project pictures (`assets/projects/`), tool icons (`assets/icons/`) and fonts (`assets/fonts/`, Syne and Outfit, SIL Open Font License)
+- `tools/social-preview.html`: the page the link preview picture is made from
+
+## Updating the link preview
+
+The picture people see when the site is shared takes its colours and fonts from `styles.css`. After changing either, or the wording in `tools/social-preview.html`, save it again from the project folder:
+
+```
+npx playwright screenshot --viewport-size=1200,630 --wait-for-timeout=500 "file://$PWD/tools/social-preview.html" assets/social-preview.jpg
+```
+
+LinkedIn keeps old previews for about a week. Paste the site address into its [Post Inspector](https://www.linkedin.com/post-inspector/) to refresh it straight away.
 
 ## Adding a project
 
