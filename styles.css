@@ -937,7 +937,7 @@ a.project-shot:focus-visible::after {
 }
 
 .also p {
-  margin: 0;
+  margin: 0 0 8px;
 }
 
 /* Smaller than the project pictures, so this still reads as an extra */
