@@ -200,6 +200,8 @@ a:hover {
 .motion [data-reveal-group] > * {
   opacity: 0;
   translate: 0 32px;
+  /* Otherwise each refresh leaves the page 32px further down */
+  overflow-anchor: none;
   transition:
     opacity 0.9s var(--ease) var(--reveal-delay, 0ms),
     translate 1.1s var(--ease) var(--reveal-delay, 0ms),
@@ -935,6 +937,183 @@ a.project-shot:focus-visible::after {
   margin: 0;
 }
 
+/* Side menu: a circle per project beside the cards. Where the margin is too
+   narrow for circles (tablets, phones) they become small dots in the gap
+   between the card and the edge of the screen. */
+.side-menu {
+  --size: 28px;
+  --gap: 0px;
+  position: fixed;
+  top: calc(50% + var(--header-h) / 2);
+  right: 0;
+  z-index: 40;
+  translate: 0 -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.side-menu.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Tabbing to a circle shows the menu, even before Projects is reached */
+.side-menu:has(:focus-visible) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.side-menu ul {
+  position: relative;
+  display: grid;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The dark marker that rolls between the circles */
+.side-menu ul::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--size) / 2 - 5px);
+  right: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translateY(calc(var(--position, 0) * (var(--size) + var(--gap))));
+}
+
+.side-menu a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.side-menu a::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--size) / 2 - 3px);
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #85838d;
+}
+
+.side-menu a:focus-visible {
+  outline-offset: -2px;
+}
+
+.side-menu svg {
+  display: none;
+}
+
+.side-menu-name {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 6px -50%;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    translate 0.3s var(--ease);
+}
+
+.side-menu a:focus-visible .side-menu-name {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+/* Only with a mouse: on a touch screen the name would stay over the text */
+@media (hover: hover) {
+  .side-menu a:hover {
+    color: var(--ink);
+  }
+
+  .side-menu a:hover .side-menu-name {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+}
+
+@media (min-width: 1260px) and (min-height: 420px) {
+  .side-menu {
+    --size: 46px;
+    --gap: 14px;
+    right: max(14px, calc(50% - var(--wrap) / 2 - 46px));
+  }
+
+  /* Thin line joining the circles */
+  .side-menu ul::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 23px 22px;
+    background: #d3d0d7;
+  }
+
+  .side-menu ul::before {
+    top: 0;
+    right: 0;
+    width: var(--size);
+    height: var(--size);
+  }
+
+  .side-menu a::before {
+    inset: 0;
+    width: auto;
+    height: auto;
+    border: 1px solid #d3d0d7;
+    background: var(--surface);
+    transition: border-color 0.25s ease;
+  }
+
+  .side-menu a:hover::before {
+    border-color: var(--ink);
+  }
+
+  .side-menu a:focus-visible {
+    outline-offset: 3px;
+    border-radius: 50%;
+  }
+
+  /* Above the marker, so the picture turns white as the marker passes */
+  .side-menu svg {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.2s ease;
+  }
+
+  .side-menu a[aria-current] svg {
+    stroke: #fff;
+  }
+}
+
 /* 9. About */
 
 .about-text {
@@ -1283,6 +1462,7 @@ a.project-shot:focus-visible::after {
 
 @media print {
   .site-header,
+  .side-menu,
   .intro-grid,
   .scroll-cue,
   .contact-form {

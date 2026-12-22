@@ -1,7 +1,7 @@
 /* Frederico Orion portfolio
    1. Motion: sections, cards and tiles fade up as they scroll into view,
       projects settle into view one at a time, the top bar changes once you
-      scroll, and the menu shows where you are.
+      scroll, and the menus show where you are.
    2. Contact form: checks the fields, then sends them to Formspree.
 
    This file loads in the <head>, so the fade-in styles are ready before the
@@ -24,6 +24,7 @@
     initHeader();
     initMenu();
     initActiveLinks();
+    initSideMenu();
     if (motion) {
       splitHeadline();
       initReveal();
@@ -142,6 +143,70 @@
     document.querySelectorAll("main section[id]").forEach(function (section) {
       observer.observe(section);
     });
+  }
+
+  /* Side menu in Projects: one circle per project. It shows while projects
+     fill the middle of the screen, and the dark marker rolls from one circle
+     to the next as the page scrolls. */
+  function initSideMenu() {
+    var menu = document.querySelector("[data-side-menu]");
+    if (!menu) return;
+    // An older saved stylesheet doesn't know this menu, so leave it hidden
+    if (getComputedStyle(menu).position !== "fixed") return;
+
+    var links = Array.prototype.slice.call(menu.querySelectorAll("a"));
+    var slides = links.map(function (link) {
+      return document.getElementById(link.getAttribute("href").slice(1));
+    });
+    if (!slides.length || slides.indexOf(null) !== -1) return;
+
+    var queued = false;
+    function update() {
+      queued = false;
+      var bottom = window.innerHeight;
+      var top = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      var rects = slides.map(function (slide) {
+        return slide.getBoundingClientRect();
+      });
+
+      // The marker only moves while the next project is coming up the screen,
+      // so it stays put while you read a project taller than the screen.
+      var position = 0;
+      rects.slice(1).forEach(function (r) {
+        position += Math.max(0, Math.min((bottom - r.top) / (bottom - top), 1));
+      });
+      menu.style.setProperty("--position", position.toFixed(3));
+
+      var current = Math.round(position);
+      links.forEach(function (link, i) {
+        if (i === current) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+
+      menu.classList.toggle(
+        "is-shown",
+        rects[0].top < bottom * 0.5 && rects[rects.length - 1].bottom > bottom * 0.65
+      );
+    }
+    function queueUpdate() {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(update);
+    }
+
+    // Same jump as a normal link, without filling the back button's history
+    menu.addEventListener("click", function (event) {
+      var link = event.target.closest("a");
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      window.location.replace(link.hash);
+    });
+
+    window.addEventListener("scroll", queueUpdate, { passive: true });
+    window.addEventListener("resize", queueUpdate);
+    window.addEventListener("load", queueUpdate);
+    menu.hidden = false;
+    update();
   }
 
   /* Fade up on scroll.
