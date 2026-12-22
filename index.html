@@ -93,8 +93,38 @@
 
       <!-- WORK -->
       <section id="work" class="section band">
+        <!-- Side menu: one circle per project, in the same order as the slides
+             below. script.js shows it while Projects is on screen. -->
+        <nav class="side-menu" aria-label="Projects" data-side-menu hidden>
+          <ul>
+            <li>
+              <a href="#project-road-data">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v-4.5l2-5.3A2 2 0 0 1 7.9 6h8.2A2 2 0 0 1 18 7.2l2 5.3V17zM4 12.5h16M6 17v2M18 17v2M7.5 14.8h1M15.5 14.8h1" /></svg>
+                <span class="side-menu-name">SA road crash data</span>
+              </a>
+            </li>
+            <li>
+              <a href="#project-friday-split">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5a8 8 0 1 0 8 8h-8zM15 3.5V9h5.5A6 6 0 0 0 15 3.5z" /></svg>
+                <span class="side-menu-name">Friday Split</span>
+              </a>
+            </li>
+            <li>
+              <a href="#project-student-emails">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6.5L20 7" /></svg>
+                <span class="side-menu-name">Student emails</span>
+              </a>
+            </li>
+            <li>
+              <a href="#project-cafe-api">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10.5h1.5a2.25 2.25 0 0 1 0 4.5H16M8.5 3.5v2.5M12.5 3.5v2.5" /></svg>
+                <span class="side-menu-name">Café API</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
         <div class="wrap">
-          <div class="slide">
+          <div class="slide" id="project-road-data">
             <h2 class="section-heading" data-reveal>Projects</h2>
 
             <article class="project" data-reveal>
@@ -153,7 +183,7 @@
             </article>
           </div>
 
-          <div class="slide">
+          <div class="slide" id="project-friday-split">
             <article class="project flip" data-reveal>
               <header class="project-head">
                 <p class="project-meta">Personal project · Web app</p>
@@ -212,7 +242,7 @@
             </article>
           </div>
 
-          <div class="slide">
+          <div class="slide" id="project-student-emails">
             <article class="project" data-reveal>
               <header class="project-head">
                 <p class="project-meta">Data internship · Kaplan Business School, Adelaide · 2025</p>
@@ -273,7 +303,7 @@
             </article>
           </div>
 
-          <div class="slide">
+          <div class="slide" id="project-cafe-api">
             <article class="project flip" data-reveal>
               <header class="project-head">
                 <p class="project-meta">Backend project</p>

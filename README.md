@@ -22,7 +22,7 @@ Personal portfolio site. Plain HTML, CSS and a little JavaScript, served by GitH
 
 - `index.html`: all page content, including the project write-ups
 - `styles.css`: layout, colours and the scroll fade-ins, with one project per screen
-- `script.js`: scroll fade-ins, settling on one project at a time, and the contact form checks and sending (Formspree)
+- `script.js`: scroll fade-ins, settling on one project at a time, the side menu in Projects, and the contact form checks and sending (Formspree)
 - `assets/`: profile photo, link preview picture (`social-preview.jpg`, 1200x630), app icons, project pictures (`assets/projects/`), tool icons (`assets/icons/`) and fonts (`assets/fonts/`, Syne and Outfit, SIL Open Font License)
 - `tools/social-preview.html`: the page the link preview picture is made from
 
@@ -38,4 +38,4 @@ LinkedIn keeps old previews for about a week. Paste the site address into its [P
 
 ## Adding a project
 
-Copy one `<div class="slide">` block (it holds one `<article class="project">`) in `index.html` and fill in the problem, what you did and the result. Each slide is one stop when scrolling. Add `flip` to the article's class to put the picture on the right. Save the picture in `assets/projects/` as WebP, 1200px and 800px wide, with a transparent background and little empty space around it, because it sits straight on the white card.
+Copy one `<div class="slide">` block (it holds one `<article class="project">`) in `index.html` and fill in the problem, what you did and the result. Each slide is one stop when scrolling. Give the slide its own `id` and add a matching circle to the side menu (`<nav class="side-menu">`, same order as the slides). Add `flip` to the article's class to put the picture on the right. Save the picture in `assets/projects/` as WebP, 1200px and 800px wide, with a transparent background and little empty space around it, because it sits straight on the white card.
