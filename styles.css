@@ -921,8 +921,11 @@ a.project-shot:focus-visible::after {
 }
 
 .also {
+  display: flex;
+  align-items: center;
+  gap: 16px 32px;
   margin-top: 28px;
-  padding: 20px 24px;
+  padding: 16px 28px;
   border: 1px dashed #c8c5cc;
   border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.7);
@@ -935,6 +938,25 @@ a.project-shot:focus-visible::after {
 
 .also p {
   margin: 0;
+}
+
+/* Smaller than the project pictures, so this still reads as an extra */
+.also-shot {
+  flex: none;
+  width: 220px;
+}
+
+@media (max-width: 660px) {
+  .also {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .also-shot {
+    width: min(280px, 100%);
+    margin-inline: auto;
+  }
 }
 
 /* Side menu: a circle per project beside the cards. Where the margin is too
